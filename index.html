@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DNGVSZ3SN9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DNGVSZ3SN9');
+  </script>
+  <meta name="google-site-verification" content="7sjiQkniqBEq8O-aoL6-lUir7AMXsJ01keIUMbL_LYg">
+  <title>Daily Calorie, Fasting &amp; Hydration Lab — 칼로리(BMR·TDEE) · 간헐적 단식 · 물 섭취 계산기</title>
+  <meta name="description" content="Mifflin-St Jeor 공식으로 기초대사량(BMR)·활동대사량(TDEE)·목표 칼로리와 탄단지 비율을 계산하고, 16:8·14:10·18:6·20:4·5:2 간헐적 단식 시간표와 체중·운동·기후를 반영한 하루 물 섭취 루틴을 정리합니다. 모든 계산은 브라우저 안에서 이루어지며 입력한 값은 전송되지 않습니다.">
+  <meta name="robots" content="index,follow">
+  <meta name="keywords" content="칼로리 계산기, BMR 계산기, TDEE 계산기, 기초대사량, Mifflin-St Jeor, 탄단지 비율, 단백질 계산, 간헐적 단식, 16:8 단식, 18:6, 20:4, 5:2 단식, 단식 시간표, 물 섭취량 계산기, 하루 물 권장량, 수분 보충, Daily Calorie Fasting Hydration Lab">
+  <link rel="canonical" href="https://come0100-jpg.github.io/calorie-fasting-lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Daily Calorie, Fasting &amp; Hydration Lab">
+  <meta property="og:title" content="Daily Calorie, Fasting &amp; Hydration Lab — 칼로리(BMR·TDEE) · 간헐적 단식 · 물 섭취 계산기">
+  <meta property="og:description" content="BMR·TDEE·목표 칼로리·탄단지 비율, 16:8 간헐적 단식 시간표, 체중·운동·기후 보정 물 섭취량을 한 화면에서 계산합니다.">
+  <meta property="og:url" content="https://come0100-jpg.github.io/calorie-fasting-lab/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#15803d">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315803d'/%3E%3Cpath d='M32 10c9 13 15 20 15 29a15 15 0 0 1-30 0c0-9 6-16 15-29z' fill='%23ffffff'/%3E%3Cpath d='M23 39h5l3-6 4 10 3-6h5' fill='none' stroke='%2315803d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Calorie &amp; Fasting Lab">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css?v=20261220a">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Daily Calorie, Fasting & Hydration Lab — 칼로리 · 간헐적 단식 · 물 섭취 계산기",
+    "url": "https://come0100-jpg.github.io/calorie-fasting-lab/",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": ["ko", "en"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "Mifflin-St Jeor 공식 기반 BMR·TDEE·목표 칼로리 계산과 탄수화물·단백질·지방 g수 배분",
+      "16:8·14:10·18:6·20:4·5:2 간헐적 단식 시간표와 대사 전환 참고 타임라인, 주간 플랜 복사",
+      "체중·운동 시간·기후·커피·차 섭취를 반영한 일일 수분 섭취량과 시간대별 물 마시기 루틴",
+      "칼로리·단식·수분 결과를 묶은 하루 목표 리포트 복사·인쇄",
+      "설치형 오프라인 웹앱(PWA), 한국어·영어 전환, 다크 모드"
+    ],
+    "description": "기초대사량(BMR)·활동대사량(TDEE)·목표 칼로리와 탄단지 비율, 간헐적 단식 시간표, 하루 물 섭취량과 루틴을 계산하는 무료 도구입니다. 모든 계산은 브라우저 안에서 이루어집니다.",
+    "publisher": { "@type": "Organization", "name": "Everyday Smart Living", "url": "https://everydaysmartliving-tips.blogspot.com" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="top" aria-label="Daily Calorie, Fasting &amp; Hydration Lab">
+        <span class="brand-mark" aria-hidden="true">🥗</span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand">Daily Calorie, Fasting &amp; Hydration Lab</span>
+          <span class="brand-tag" data-i18n="brandTag">칼로리 · 간헐적 단식 · 물 섭취 계산기</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+          <span id="lang-label">EN</span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label" id="theme-label" data-i18n="themeDark">다크</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="hero-kicker" data-i18n="heroKicker">일반 건강·생활 참고용 · 2026 기준</p>
+        <h1 class="hero-title" data-i18n="heroTitle">하루 칼로리, 단식 시간표, 물 섭취량을 한 번에</h1>
+        <p class="hero-sub" data-i18n="heroSub">Mifflin-St Jeor 공식으로 기초대사량(BMR)·활동대사량(TDEE)·목표 칼로리와 탄단지 비율을 계산하고, 16:8 등 간헐적 단식 시간표와 체중·운동·기후를 반영한 물 섭취 루틴까지 하루 목표 리포트로 정리합니다.</p>
+        <ul class="hero-chips">
+          <li data-i18n="heroChip1">BMR·TDEE·탄단지</li>
+          <li data-i18n="heroChip2">간헐적 단식 시간표</li>
+          <li data-i18n="heroChip3">물 섭취·운동 보정</li>
+          <li data-i18n="heroChip4">하루 목표 리포트</li>
+        </ul>
+        <p class="hero-notice"><span class="notice-mark" aria-hidden="true">i</span><span data-i18n="heroNotice">의학적 진단·처방이 아닌 일반 건강·생활 참고용 계산기입니다. 질환이 있거나 약을 복용 중이거나 임신·수유 중이라면 식단·단식·수분 섭취를 바꾸기 전에 의사·영양사와 상담하세요.</span></p>
+      </div>
+    </section>
+
+    <nav class="tab-nav-wrap" aria-label="계산기 탭">
+      <div class="container">
+        <div class="tab-nav" role="tablist" aria-label="계산기 선택">
+          <button class="tab-btn active" type="button" role="tab" id="tab-btn-calories" aria-controls="panel-calories" aria-selected="true" data-tab="calories">
+            <span class="tab-no">01</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabCalories">칼로리·탄단지</span><span class="tab-sub" data-i18n="tabCaloriesSub">BMR·TDEE</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-fasting" aria-controls="panel-fasting" aria-selected="false" tabindex="-1" data-tab="fasting">
+            <span class="tab-no">02</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabFasting">간헐적 단식</span><span class="tab-sub" data-i18n="tabFastingSub">16:8·5:2 시간표</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-hydration" aria-controls="panel-hydration" aria-selected="false" tabindex="-1" data-tab="hydration">
+            <span class="tab-no">03</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabHydration">물 섭취량</span><span class="tab-sub" data-i18n="tabHydrationSub">운동·기후 보정</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-summary" aria-controls="panel-summary" aria-selected="false" tabindex="-1" data-tab="summary">
+            <span class="tab-no">04</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabSummary">하루 목표 리포트</span><span class="tab-sub" data-i18n="tabSummarySub">요약·복사·인쇄</span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===================== 01 CALORIES ===================== -->
+    <section class="tab-panel active" id="panel-calories" data-panel="calories" role="tabpanel" aria-labelledby="tab-btn-calories">
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="calTitle">BMR·TDEE·목표 칼로리 &amp; 탄단지 계산기</h2>
+          <p class="panel-lead" data-i18n="calLead">성별·나이·키·몸무게와 활동량을 넣으면 Mifflin-St Jeor 공식으로 기초대사량(BMR)과 일일 총소비열량(TDEE), 목표 칼로리, 탄수화물·단백질·지방 필요량을 계산합니다.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="calInputTitle">신체 정보 입력</span></h3>
+            <form id="calories-form" autocomplete="off" novalidate>
+              <fieldset class="field">
+                <legend class="field-label" data-i18n="calGenderLabel">성별</legend>
+                <div class="seg">
+                  <label><input type="radio" name="cal-gender" value="male" checked><span data-i18n="calMale">남성</span></label>
+                  <label><input type="radio" name="cal-gender" value="female"><span data-i18n="calFemale">여성</span></label>
+                </div>
+              </fieldset>
+              <div class="field-row-3">
+                <div class="field">
+                  <label class="field-label" for="cal-age" data-i18n="calAgeLabel">나이 (세)</label>
+                  <input type="number" id="cal-age" inputmode="numeric" min="10" max="100" step="1" value="30">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="cal-height" data-i18n="calHeightLabel">키 (cm)</label>
+                  <input type="number" id="cal-height" inputmode="decimal" min="100" max="250" step="0.1" value="175">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="cal-weight" data-i18n="calWeightLabel">몸무게 (kg)</label>
+                  <input type="number" id="cal-weight" inputmode="decimal" min="30" max="300" step="0.1" value="72">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="cal-activity" data-i18n="calActivityLabel">활동량</label>
+                <select id="cal-activity">
+                  <option value="1.2" data-i18n="calActSedentary">거의 앉아서 지내요 (운동 거의 없음 · ×1.2)</option>
+                  <option value="1.375" data-i18n="calActLight">가벼운 활동 (주 1~3회 운동 · ×1.375)</option>
+                  <option value="1.55" selected data-i18n="calActModerate">보통 활동 (주 3~5회 운동 · ×1.55)</option>
+                  <option value="1.725" data-i18n="calActActive">활발한 활동 (주 6~7회 운동 · ×1.725)</option>
+                  <option value="1.9" data-i18n="calActVery">매우 활동적 (하루 2회 훈련·육체노동 · ×1.9)</option>
+                </select>
+              </div>
+              <fieldset class="field">
+                <legend class="field-label" data-i18n="calGoalLabel">목표</legend>
+                <div class="seg">
+                  <label><input type="radio" name="cal-goal" value="-500"><span data-i18n="calGoalLose">감량 (−500 kcal)</span></label>
+                  <label><input type="radio" name="cal-goal" value="-300" checked><span data-i18n="calGoalMild">완만한 감량 (−300 kcal)</span></label>
+                  <label><input type="radio" name="cal-goal" value="0"><span data-i18n="calGoalKeep">유지 (0)</span></label>
+                  <label><input type="radio" name="cal-goal" value="300"><span data-i18n="calGoalGain">증량 (+300 kcal)</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="field">
+                <legend class="field-label" data-i18n="calMacroLabel">탄단지 비율 (탄수·단백·지방)</legend>
+                <div class="seg">
+                  <label><input type="radio" name="cal-macro" value="balanced" checked><span data-i18n="calMacroBalanced">균형 40 / 30 / 30</span></label>
+                  <label><input type="radio" name="cal-macro" value="highprotein"><span data-i18n="calMacroHighProtein">고단백 35 / 35 / 30</span></label>
+                  <label><input type="radio" name="cal-macro" value="lowcarb"><span data-i18n="calMacroLowCarb">저탄수 25 / 40 / 35</span></label>
+                  <label><input type="radio" name="cal-macro" value="custom"><span data-i18n="calMacroCustom">직접 입력</span></label>
+                </div>
+              </fieldset>
+              <div class="subblock" id="cal-custom-block" hidden>
+                <p class="subblock-title" data-i18n="calCustomTitle">직접 비율 입력 (%)</p>
+                <div class="field-row-3">
+                  <div class="field">
+                    <label class="field-label" for="cal-carb-pct" data-i18n="calCarbPct">탄수화물 %</label>
+                    <input type="number" id="cal-carb-pct" inputmode="numeric" min="0" max="100" step="1" value="40">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="cal-protein-pct" data-i18n="calProteinPct">단백질 %</label>
+                    <input type="number" id="cal-protein-pct" inputmode="numeric" min="0" max="100" step="1" value="30">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="cal-fat-pct" data-i18n="calFatPct">지방 %</label>
+                    <input type="number" id="cal-fat-pct" inputmode="numeric" min="0" max="100" step="1" value="30">
+                  </div>
+                </div>
+                <span class="inline-note" id="cal-custom-note" data-i18n="calCustomHint">합계가 100%가 아니면 입력 비율대로 자동 정규화합니다.</span>
+              </div>
+              <p class="field-label" style="margin-top:2px;" data-i18n="calPresetLabel">예시로 한 번에 채우기</p>
+              <div class="preset-row">
+                <button type="button" class="preset-btn example-btn" data-example="male30" data-i18n="calPresetMale">30세 남성 · 175cm · 72kg 예시</button>
+                <button type="button" class="preset-btn example-btn" data-example="female35" data-i18n="calPresetFemale">35세 여성 · 162cm · 58kg 예시</button>
+              </div>
+            </form>
+            <p class="card-sub" data-i18n="calFormSub">Mifflin-St Jeor 공식(1990)은 성인 기초대사량 추정에 가장 널리 쓰이는 공식입니다. 입력값은 이 브라우저에만 저장됩니다.</p>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="resultBadge">계산 결과</span>
+              <h3 class="result-title" data-i18n="calResultTitle">목표 일일 칼로리</h3>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="calTargetLabel">하루 목표 섭취 칼로리 (TDEE + 목표 조정)</span>
+              <strong class="result-total-value" id="cal-target">—</strong>
+              <span class="result-status" id="cal-status"></span>
+            </div>
+            <div id="cal-warning"></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label" data-i18n="calBmr">기초대사량 (BMR)</span><span class="metric-value" id="cal-bmr">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="calTdee">일일 총소비열량 (TDEE)</span><span class="metric-value" id="cal-tdee">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="calGoalDelta">목표 조정</span><span class="metric-value" id="cal-delta">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="calWeeklyChange">주당 예상 체중 변화</span><span class="metric-value" id="cal-weekly">—</span><span class="metric-sub" id="cal-weekly-sub"></span></div>
+            </div>
+            <p class="breakdown-title" data-i18n="calMacroBreakdownTitle">탄단지 배분</p>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label" data-i18n="calCarb">탄수화물</span><span class="metric-value" id="cal-carb-g">—</span><span class="metric-sub" id="cal-carb-sub"></span></div>
+              <div class="metric"><span class="metric-label" data-i18n="calProtein">단백질</span><span class="metric-value" id="cal-protein-g">—</span><span class="metric-sub" id="cal-protein-sub"></span></div>
+              <div class="metric"><span class="metric-label" data-i18n="calFat">지방</span><span class="metric-value" id="cal-fat-g">—</span><span class="metric-sub" id="cal-fat-sub"></span></div>
+            </div>
+            <div class="breakdown" id="cal-breakdown"></div>
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary copy-btn" data-tab="calories" data-i18n="copyBtn">결과 복사</button>
+              <button type="button" class="btn print-btn" data-tab="calories" data-i18n="printBtn">인쇄하기</button>
+            </div>
+            <p class="result-note" data-i18n="calNote">Mifflin-St Jeor 공식 기반 추정치입니다. 실제 소비 열량은 개인차·근육량·유전·복용 약물 등에 따라 달라질 수 있으며, 체중 변화는 지방 1kg ≈ 7,700 kcal로 계산한 이론값입니다. 의학적 조언이 아닙니다.</p>
+          </div>
+        </div>
+
+        <div class="facts-grid">
+          <div class="fact"><span class="fact-no">01</span><p data-i18n="calFact1">Mifflin-St Jeor 공식: 남성은 10×체중(kg) + 6.25×키(cm) − 5×나이 + 5, 여성은 같은 식에서 마지막을 −161로 계산합니다.</p></div>
+          <div class="fact"><span class="fact-no">02</span><p data-i18n="calFact2">TDEE = BMR × 활동계수(1.2~1.9). 활동량을 실제보다 높게 잡으면 목표 칼로리가 과대평가됩니다.</p></div>
+          <div class="fact"><span class="fact-no">03</span><p data-i18n="calFact3">체지방 1kg 변화에는 약 7,700 kcal의 열량 차이가 필요합니다. 하루 −500 kcal면 이론상 주 약 0.45kg 감소입니다.</p></div>
+          <div class="fact"><span class="fact-no">04</span><p data-i18n="calFact4">단백질은 체중 1kg당 1.6~2.2g 범위가 운동하는 사람에게 흔히 권장됩니다. 고단백 프리셋(35%)은 목표 2,000 kcal에서 약 175g입니다.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 FASTING ===================== -->
+    <section class="tab-panel" id="panel-fasting" data-panel="fasting" role="tabpanel" aria-labelledby="tab-btn-fasting" hidden>
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="fastTitle">간헐적 단식(16:8·14:10·18:6·20:4·5:2) 시간표 플래너</h2>
+          <p class="panel-lead" data-i18n="fastLead">단식 방식을 고르고 첫 식사 시작 시각(또는 마지막 식사 종료 시각)을 넣으면 식사 윈도우·단식 윈도우와 시간대별 대사 전환 참고 타임라인, 주간 플랜을 만들어 드립니다.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="fastInputTitle">단식 플랜 입력</span></h3>
+            <form id="fasting-form" autocomplete="off" novalidate>
+              <fieldset class="field">
+                <legend class="field-label" data-i18n="fastProtocolLabel">단식 방식</legend>
+                <div class="seg">
+                  <label><input type="radio" name="fast-protocol" value="16:8" checked><span>16:8</span></label>
+                  <label><input type="radio" name="fast-protocol" value="14:10"><span>14:10</span></label>
+                  <label><input type="radio" name="fast-protocol" value="18:6"><span>18:6</span></label>
+                  <label><input type="radio" name="fast-protocol" value="20:4"><span>20:4</span></label>
+                  <label><input type="radio" name="fast-protocol" value="5:2"><span>5:2</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="field" id="fast-anchor-field">
+                <legend class="field-label" data-i18n="fastAnchorLabel">시간 기준</legend>
+                <div class="seg">
+                  <label><input type="radio" name="fast-anchor" value="first" checked><span data-i18n="fastAnchorFirst">첫 식사 시작 시각</span></label>
+                  <label><input type="radio" name="fast-anchor" value="last"><span data-i18n="fastAnchorLast">마지막 식사 종료 시각</span></label>
+                </div>
+              </fieldset>
+              <div class="field">
+                <label class="field-label" for="fast-time" id="fast-time-label" data-i18n="fastTimeLabel">기준 시각</label>
+                <input type="time" id="fast-time" value="12:00">
+              </div>
+              <div class="subblock" id="fast-52-block" hidden>
+                <p class="subblock-title" data-i18n="fast52Title">5:2 저열량일 설정</p>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label" for="fast-52-day1" data-i18n="fast52Day1">저열량일 1</label>
+                    <select id="fast-52-day1">
+                      <option value="1" selected data-i18n="dayMon">월요일</option>
+                      <option value="2" data-i18n="dayTue">화요일</option>
+                      <option value="3" data-i18n="dayWed">수요일</option>
+                      <option value="4" data-i18n="dayThu">목요일</option>
+                      <option value="5" data-i18n="dayFri">금요일</option>
+                      <option value="6" data-i18n="daySat">토요일</option>
+                      <option value="0" data-i18n="daySun">일요일</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="fast-52-day2" data-i18n="fast52Day2">저열량일 2</label>
+                    <select id="fast-52-day2">
+                      <option value="1" data-i18n="dayMon">월요일</option>
+                      <option value="2" data-i18n="dayTue">화요일</option>
+                      <option value="3" data-i18n="dayWed">수요일</option>
+                      <option value="4" selected data-i18n="dayThu">목요일</option>
+                      <option value="5" data-i18n="dayFri">금요일</option>
+                      <option value="6" data-i18n="daySat">토요일</option>
+                      <option value="0" data-i18n="daySun">일요일</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="fast-52-kcal" data-i18n="fast52KcalLabel">저열량일 칼로리 한도</label>
+                  <select id="fast-52-kcal">
+                    <option value="500" data-i18n="fast52Kcal500">500 kcal (여성 기준)</option>
+                    <option value="600" selected data-i18n="fast52Kcal600">600 kcal (남성 기준)</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+            <p class="card-sub" data-i18n="fastFormSub">물·무가당 차·블랙커피는 단식 중에도 열량 없이 마실 수 있습니다. 5:2는 주 2일을 500~600 kcal로 먹는 방식이라 식사 시간 제한은 두지 않습니다.</p>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="resultBadge">계산 결과</span>
+              <h3 class="result-title" data-i18n="fastResultTitle">단식 · 식사 시간표</h3>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" id="fast-big-label" data-i18n="fastWindowBigLabel">단식 윈도우</span>
+              <strong class="result-total-value" id="fast-window-main">—</strong>
+              <span class="result-status" id="fast-status"></span>
+            </div>
+            <div id="fast-warning"></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label" data-i18n="fastEatWindow">식사 윈도우</span><span class="metric-value" id="fast-eat-window">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="fastFastHours">단식 시간</span><span class="metric-value" id="fast-fast-hours">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="fastEatHours">식사 시간</span><span class="metric-value" id="fast-eat-hours">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="fastFirstMeal">첫 식사</span><span class="metric-value" id="fast-first-meal">—</span></div>
+            </div>
+            <p class="breakdown-title" id="fast-timeline-heading" data-i18n="fastTimelineTitle">단식 중 참고 타임라인 (마지막 식사 이후)</p>
+            <ol class="timeline" id="fast-timeline"></ol>
+            <p class="small-note" id="fast-timeline-note" data-i18n="fastTimelineNote">대사 전환 시점은 개인차가 크며, 아래 시간은 일반적인 참고 범위입니다.</p>
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary copy-btn" data-tab="fasting" data-i18n="copyBtn">결과 복사</button>
+              <button type="button" class="btn print-btn" data-tab="fasting" data-i18n="printBtn">인쇄하기</button>
+            </div>
+            <p class="result-note" data-i18n="fastNote">간헐적 단식은 의학적 치료가 아닙니다. 임신·수유부, 성장기 청소년, 저체중(BMI 18.5 미만), 당뇨병 약물 복용자, 섭식장애 경험자는 의료진과 상담 없이 시도하지 마세요. 두통·어지럼·가슴 두근거림·극심한 허기가 있으면 즉시 중단하세요.</p>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <h3 class="card-title"><span class="step-dot">2</span><span data-i18n="fastPlanTitle">주간 플랜 텍스트</span></h3>
+          <pre class="plan-box" id="fast-plan-text"></pre>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="fast-plan-copy" data-i18n="fastPlanCopy">주간 플랜 복사</button>
+          </div>
+        </div>
+
+        <div class="facts-grid">
+          <div class="fact"><span class="fact-no">01</span><p data-i18n="fastFact1">가장 많이 연구된 방식은 16:8(8시간 식사·16시간 단식)입니다.</p></div>
+          <div class="fact"><span class="fact-no">02</span><p data-i18n="fastFact2">단식 시간에는 열량이 있는 음료(설탕·우유·크림·주스)를 피하고 물·무가당 차·블랙커피를 마십니다.</p></div>
+          <div class="fact"><span class="fact-no">03</span><p data-i18n="fastFact3">14:10은 저녁 식사를 일찍 마치는 습관으로, 18:6·20:4는 식사 시간이 짧아 영양 균형을 맞추기 어려울 수 있습니다.</p></div>
+          <div class="fact"><span class="fact-no">04</span><p data-i18n="fastFact4">5:2는 연속되지 않은 주 2일을 저열량으로 먹는 방식으로, 식사 시간 제한은 두지 않습니다.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 HYDRATION ===================== -->
+    <section class="tab-panel" id="panel-hydration" data-panel="hydration" role="tabpanel" aria-labelledby="tab-btn-hydration" hidden>
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="hydTitle">일일 물 섭취량 &amp; 운동·기후 보정 계산기</h2>
+          <p class="panel-lead" data-i18n="hydLead">체중·운동 시간·환경·커피·차 섭취를 넣으면 권장 총 수분 섭취량(L·ml·250ml 컵 수)과 기상부터 취침까지 시간대별 물 마시기 루틴을 만들어 드립니다.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="hydInputTitle">섭취 조건 입력</span></h3>
+            <form id="hydration-form" autocomplete="off" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="hyd-weight" data-i18n="hydWeightLabel">몸무게 (kg)</label>
+                  <input type="number" id="hyd-weight" inputmode="decimal" min="30" max="300" step="0.1" value="72">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="hyd-exercise" data-i18n="hydExerciseLabel">하루 운동 시간 (분)</label>
+                  <input type="number" id="hyd-exercise" inputmode="numeric" min="0" max="600" step="5" value="30">
+                </div>
+              </div>
+              <fieldset class="field">
+                <legend class="field-label" data-i18n="hydClimateLabel">기후·활동 환경</legend>
+                <div class="seg seg-stack">
+                  <label><input type="radio" name="hyd-climate" value="normal" checked><span data-i18n="hydClimateNormal">보통 (실내 위주·온화한 날씨)</span></label>
+                  <label><input type="radio" name="hyd-climate" value="hot"><span data-i18n="hydClimateHot">더움·건조·고온 (땀을 많이 흘리는 환경)</span></label>
+                </div>
+              </fieldset>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="hyd-caffeine" data-i18n="hydCaffeineLabel">커피·차 섭취 (잔/일)</label>
+                  <input type="number" id="hyd-caffeine" inputmode="numeric" min="0" max="20" step="1" value="2">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="hyd-wake" data-i18n="hydWakeLabel">기상 시각</label>
+                  <input type="time" id="hyd-wake" value="07:00">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="hyd-bed" data-i18n="hydBedLabel">취침 시각</label>
+                <input type="time" id="hyd-bed" value="23:00">
+              </div>
+              <p class="field-hint" data-i18n="hydCaffeineHint">커피·차도 수분에 포함되지만 이뇨 작용을 보정해 1잔당 100ml를 더합니다.</p>
+            </form>
+            <p class="card-sub" data-i18n="hydFormSub">체중 1kg당 30ml를 기본으로 하고, 운동(분×10ml)·더위(기본량의 15%)·카페인(잔×100ml)을 더합니다. 식사·과일에서 얻는 수분은 별도입니다.</p>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="resultBadge">계산 결과</span>
+              <h3 class="result-title" data-i18n="hydResultTitle">권장 총 수분 섭취량</h3>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="hydTotalLabel">하루 총 수분 섭취량 (음료 기준)</span>
+              <strong class="result-total-value" id="hyd-total">—</strong>
+              <span class="result-status" id="hyd-cups"></span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label" data-i18n="hydBase">체중 기준량 (×30ml/kg)</span><span class="metric-value" id="hyd-base">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="hydExerciseBonus">운동 보충량</span><span class="metric-value" id="hyd-exercise-bonus">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="hydClimateBonus">더위·건조 보정</span><span class="metric-value" id="hyd-climate-bonus">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="hydCaffeineBonus">커피·차 보정</span><span class="metric-value" id="hyd-caffeine-bonus">—</span></div>
+            </div>
+            <p class="breakdown-title" data-i18n="hydRoutineTitle">기상~취침 물 마시기 루틴</p>
+            <div class="table-scroll">
+              <table class="data-table routine-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="hydRoutineTime">시간</th>
+                    <th data-i18n="hydRoutineWhen">루틴</th>
+                    <th class="num" data-i18n="hydRoutineAmount">양</th>
+                  </tr>
+                </thead>
+                <tbody id="hyd-routine-body"></tbody>
+              </table>
+            </div>
+            <p class="small-note" data-i18n="hydRoutineNote">시간대별 배분은 예시이며, 목이 마를 때는 언제든 마셔도 됩니다.</p>
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary copy-btn" data-tab="hydration" data-i18n="copyBtn">결과 복사</button>
+              <button type="button" class="btn print-btn" data-tab="hydration" data-i18n="printBtn">인쇄하기</button>
+            </div>
+            <p class="result-note" data-i18n="hydNote">총 수분(음료) 기준 추정치입니다. 소변 색이 연한 노란색이면 수분이 충분하고, 진한 노란색이면 물을 더 마시세요. 신장질환·심부전 등 수분 제한이 필요한 경우에는 반드시 의사와 상담하세요.</p>
+          </div>
+        </div>
+
+        <div class="facts-grid">
+          <div class="fact"><span class="fact-no">01</span><p data-i18n="hydFact1">체중 1kg당 약 30ml가 기본 추정치입니다(70kg → 2,100ml).</p></div>
+          <div class="fact"><span class="fact-no">02</span><p data-i18n="hydFact2">운동 중에는 1시간당 약 500~1,000ml를 나눠 마시는 것이 일반적입니다(이 계산기는 분당 10ml, 1시간 600ml 적용).</p></div>
+          <div class="fact"><span class="fact-no">03</span><p data-i18n="hydFact3">더운 날씨·건조한 실내·고온 환경에서는 땀 손실이 커져 수분 필요량이 약 15% 늘어납니다.</p></div>
+          <div class="fact"><span class="fact-no">04</span><p data-i18n="hydFact4">커피·차는 수분 공급원이지만 카페인 이뇨 작용을 고려해 1잔당 100ml를 추가 보충으로 잡았습니다.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 SUMMARY ===================== -->
+    <section class="tab-panel" id="panel-summary" data-panel="summary" role="tabpanel" aria-labelledby="tab-btn-summary" hidden>
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="sumTitle">내 하루 목표 리포트</h2>
+          <p class="panel-lead" data-i18n="sumLead">1~3탭에서 입력한 내용을 바탕으로 오늘의 칼로리·탄단지·단식 시간표·물 마시기 루틴을 한 장으로 정리합니다.</p>
+        </div>
+        <div class="card summary-card">
+          <div class="result-head">
+            <span class="result-badge" data-i18n="resultBadge">계산 결과</span>
+            <h3 class="result-title" data-i18n="sumTitle">내 하루 목표 리포트</h3>
+            <span class="result-status" id="sum-date"></span>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-block">
+              <div class="summary-block-head">
+                <h4 class="summary-block-title" data-i18n="sumCalBlock">칼로리 &amp; 탄단지</h4>
+                <a class="summary-edit" href="#calories" data-i18n="sumEdit">계산기로 이동 →</a>
+              </div>
+              <p class="summary-sub" data-i18n="sumCalTarget">목표 칼로리</p>
+              <p class="summary-big" id="sum-cal-target">—</p>
+              <ul class="summary-list" id="sum-cal-list"></ul>
+            </div>
+            <div class="summary-block">
+              <div class="summary-block-head">
+                <h4 class="summary-block-title" data-i18n="sumFastBlock">간헐적 단식</h4>
+                <a class="summary-edit" href="#fasting" data-i18n="sumEdit">계산기로 이동 →</a>
+              </div>
+              <p class="summary-sub" id="sum-fast-sub">—</p>
+              <p class="summary-big" id="sum-fast-main">—</p>
+              <ul class="summary-list" id="sum-fast-list"></ul>
+            </div>
+            <div class="summary-block">
+              <div class="summary-block-head">
+                <h4 class="summary-block-title" data-i18n="sumHydBlock">물 섭취</h4>
+                <a class="summary-edit" href="#hydration" data-i18n="sumEdit">계산기로 이동 →</a>
+              </div>
+              <p class="summary-sub" data-i18n="sumHydTotal">총 수분</p>
+              <p class="summary-big" id="sum-hyd-main">—</p>
+              <ul class="summary-list" id="sum-hyd-list"></ul>
+            </div>
+          </div>
+          <h4 class="summary-block-title" style="margin-top:16px;" data-i18n="sumRoutineTitle">하루 루틴 체크리스트</h4>
+          <ul class="checklist" id="sum-checklist"></ul>
+          <p class="summary-disclaimer" data-i18n="sumNote">이 리포트는 일반적인 건강·생활 참고용이며 의학적 진단·처방이 아닙니다. 몸 상태에 맞지 않으면 즉시 중단하고 의사·영양사와 상담하세요.</p>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary copy-btn" data-tab="summary" data-i18n="sumCopy">리포트 복사</button>
+            <button type="button" class="btn print-btn" data-tab="summary" data-i18n="sumPrint">리포트 인쇄</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no">FAQ</p>
+          <h2 class="section-title" id="faq-title" data-i18n="faqTitle">자주 묻는 질문</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary data-i18n="faq1Q">BMR과 TDEE는 무엇이 다른가요?</summary>
+            <p data-i18n="faq1A">BMR(기초대사량)은 아무것도 하지 않고 누워 있을 때 몸을 유지하는 데 쓰는 열량이고, TDEE(일일 총소비열량)는 BMR에 활동·소화·체온 유지 등을 더한 하루 총소비 열량입니다. 목표 칼로리는 이 TDEE에서 빼거나 더해 정합니다.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq2Q">살을 빼려면 하루 몇 kcal를 줄여야 하나요?</summary>
+            <p data-i18n="faq2A">일반적으로 하루 300~500 kcal 정도를 줄이는 완만한 감량이 권장됩니다. 체지방 1kg은 약 7,700 kcal이므로 하루 −500 kcal면 이론상 주 약 0.45kg 감소입니다. 목표 칼로리가 권장 최소 섭취량(여성 1,200 / 남성 1,500 kcal)보다 낮아지지 않게 조정하세요.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq3Q">16:8 단식 중에는 물·커피를 마셔도 되나요?</summary>
+            <p data-i18n="faq3A">물, 탄산수, 무가당 차, 블랙커피처럼 열량이 거의 없는 음료는 단식 중에도 마실 수 있습니다. 설탕·우유·크림·꿀·주스가 들어간 음료는 단식을 깨므로 피하세요.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq4Q">하루에 물을 얼마나 마셔야 하나요?</summary>
+            <p data-i18n="faq4A">체중 1kg당 약 30ml를 기본으로 보고, 운동 시간과 더위·건조한 환경, 커피·차 섭취를 더해 계산합니다. 소변 색이 연한 노란색이면 대체로 충분합니다. 신장질환 등 수분 제한이 있는 경우에는 의사와 상담하세요.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq5Q">입력한 키·몸무게·건강 정보는 어디로 전송되나요?</summary>
+            <p data-i18n="faq5A">모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않고 이 기기의 브라우저 저장소(localStorage)에만 남습니다. 익명 페이지 조회와 버튼 클릭 통계만 Google Analytics(G-DNGVSZ3SN9)로 수집됩니다.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq6Q">스마트폰 홈 화면에 설치해 오프라인으로 쓸 수 있나요?</summary>
+            <p data-i18n="faq6A">네. 브라우저의 “홈 화면에 추가” 또는 “앱 설치”를 선택하면 PWA로 설치됩니다. 페이지와 계산기가 기기에 캐시되어 인터넷이 없어도 동작합니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Affiliate gear -->
+    <section class="gear-section" id="gear">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no" data-i18n="gearNo">GEAR</p>
+          <h2 class="section-title" data-i18n="gearTitle">식단·수분·운동 관리에 도움이 되는 용품</h2>
+          <p class="section-sub" data-i18n="gearSub">디지털 주방 저울, 시간 표시 눈금 물병, 셰이커 보틀, 밀프렙 용기, 식품 칼로리 계산 스마트 주방 저울 — 칼로리·단식·수분 관리를 위해 알리익스프레스에서 골랐습니다.</p>
+        </div>
+        <div class="gear-grid">
+          <a class="gear-card" id="gear-1" data-affiliate="digital-kitchen-scale" href="https://s.click.aliexpress.com/e/_c3liiXs1" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear1Cat">주방 저울</p>
+            <p class="gear-name" data-i18n="gear1Name">5kg/1g 디지털 주방 저울 (LCD, 베이킹·요리용)</p>
+            <p class="gear-desc" data-i18n="gear1Desc">1g 단위까지 정밀하게 재는 5kg 디지털 저울로 식재료·식단 양을 정확히 나눌 때 편합니다.</p>
+            <p class="gear-cta" data-i18n="gearCta">알리익스프레스에서 보기 ↗</p>
+          </a>
+          <a class="gear-card" id="gear-2" data-affiliate="time-marker-bottle" href="https://s.click.aliexpress.com/e/_c4qUGJnR" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear2Cat">눈금 물병</p>
+            <p class="gear-name" data-i18n="gear2Name">1000ml 타임마커 냉동 물병 (32oz, BPA Free)</p>
+            <p class="gear-desc" data-i18n="gear2Desc">시간 눈금이 표시되어 하루 물 섭취량을 눈으로 확인하며 마실 수 있는 1L 물병입니다.</p>
+            <p class="gear-cta" data-i18n="gearCta">알리익스프레스에서 보기 ↗</p>
+          </a>
+          <a class="gear-card" id="gear-3" data-affiliate="protein-shaker" href="https://s.click.aliexpress.com/e/_c4Lr1pu1" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear3Cat">셰이커 보틀</p>
+            <p class="gear-name" data-i18n="gear3Name">600ml 휘핑볼 단백질 셰이커 보틀</p>
+            <p class="gear-desc" data-i18n="gear3Desc">금속 휘핑볼이 들어 있어 단백질 파우더를 덩어리 없이 섞을 수 있는 휴대용 셰이커입니다.</p>
+            <p class="gear-cta" data-i18n="gearCta">알리익스프레스에서 보기 ↗</p>
+          </a>
+          <a class="gear-card" id="gear-4" data-affiliate="meal-prep-containers" href="https://s.click.aliexpress.com/e/_c3GCPLsv" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear4Cat">밀프렙 용기</p>
+            <p class="gear-name" data-i18n="gear4Name">밀폐 식품 보관 용기 세트 (밀프렙 26피스)</p>
+            <p class="gear-desc" data-i18n="gear4Desc">냉장고에 쏙 들어가는 밀폐 용기 세트로 단식 후 식사·도시락을 미리 소분해 두기 좋습니다.</p>
+            <p class="gear-cta" data-i18n="gearCta">알리익스프레스에서 보기 ↗</p>
+          </a>
+          <a class="gear-card" id="gear-5" data-affiliate="smart-food-scale" href="https://s.click.aliexpress.com/e/_c3fXOEfj" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear5Cat">스마트 주방 저울</p>
+            <p class="gear-name" data-i18n="gear5Name">식품 칼로리 계산 스마트 주방 저울 (앱 연동, 5kg/1g)</p>
+            <p class="gear-desc" data-i18n="gear5Desc">스마트폰 앱과 연결해 음식의 칼로리·탄수화물·단백질·지방을 계산해 주는 스테인리스 주방 저울입니다.</p>
+            <p class="gear-cta" data-i18n="gearCta">알리익스프레스에서 보기 ↗</p>
+          </a>
+        </div>
+        <p class="disclosure" data-i18n="disclosure">Disclosure: As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <p class="footer-brand" data-i18n="brand">Daily Calorie, Fasting &amp; Hydration Lab</p>
+        <p class="footer-text"><span data-i18n="footerText1">Daily Calorie, Fasting &amp; Hydration Lab — Everyday Smart Living이 만든 무료 계산기</span></p>
+        <p class="footer-text footer-text-blog">
+          <a href="https://blog.naver.com/come0100" target="_blank" rel="noopener">네이버 블로그</a> ·
+          <a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a>
+        </p>
+        <p class="footer-text">
+          <a href="./privacy.html" data-i18n="legalPrivacy">개인정보처리방침</a> ·
+          <a href="./terms.html" data-i18n="legalTerms">이용약관</a> ·
+          <a href="./contact.html" data-i18n="legalContact">문의하기</a>
+        </p>
+      </div>
+      <div class="footer-links footer-downloads">
+        <p class="footer-links-title" data-i18n="footerShop">Digital downloads &amp; templates</p>
+        <p class="footer-note-inline" data-i18n="footerShopNote">Printable planners, 4K wallpapers and video loops made by the same studio.</p>
+        <ul>
+          <li><a href="https://comealive8.gumroad.com/l/2027-minimalist-planner" target="_blank" rel="noopener" data-gumroad="2027-minimalist-planner">2027 Minimalist Planner &amp; Calendar</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/4k-aesthetic-wallpaper-pack" target="_blank" rel="noopener" data-gumroad="4k-aesthetic-wallpaper-pack">4K Aesthetic Wallpaper Pack (10)</a> <span class="price-tag">$4.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/aesthetic-video-loops-pack" target="_blank" rel="noopener" data-gumroad="aesthetic-vertical-video-loops-pack">Vertical Video Loops Pack (9:16)</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/race-pace-band-training-log" target="_blank" rel="noopener" data-gumroad="race-pace-band-training-log">Race Pace Band &amp; Training Log (PDF)</a> <span class="price-tag">$5.99</span></li>
+          <li><a class="store-link" href="https://comealive8.gumroad.com" target="_blank" rel="noopener" data-gumroad="store"><span data-i18n="browseStore">Browse the whole store</span> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <p class="footer-links-title" data-i18n="footerAlso">Also from Everyday Smart Living</p>
+        <ul>
+          <li><a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a></li>
+          <li><a href="https://come0100-jpg.github.io/everyday-smart-tools/" target="_blank" rel="noopener">Everyday Smart Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/creator-text-tools/" target="_blank" rel="noopener">Creator Text Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/quick-file-converter/" target="_blank" rel="noopener">Quick File Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/marathon-pace-lab/" target="_blank" rel="noopener">Marathon Pace &amp; Ability Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/qr-share-kit/" target="_blank" rel="noopener">QR &amp; Share Kit</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-size-unit-converter/" target="_blank" rel="noopener">Global Size &amp; Unit Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/runlog-shoe-mileage/" target="_blank" rel="noopener">RunLog: Shoe Mileage Tracker</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-trip-cost-planner/" target="_blank" rel="noopener">Global Trip Cost &amp; Spot Planner</a></li>
+          <li><a href="https://come0100-jpg.github.io/kr-benefit-calculator/" target="_blank" rel="noopener">KR Benefit &amp; Allowance Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/pay-loan-lab/" target="_blank" rel="noopener">Pay &amp; Loan Lab</a></li>
+        </ul>
+      </div>
+      <p class="footer-note" data-i18n="footerNote">계산은 모두 브라우저 안에서 이루어지며 입력한 값은 어디에도 전송되지 않습니다. 상점 링크는 Gumroad, 제품 링크는 AliExpress로 연결되며 입력한 값은 그들과 공유되지 않습니다. 익명 페이지 조회·상호작용 통계만 Google Analytics(G-DNGVSZ3SN9)로 수집됩니다. 이 사이트는 의료기관이 아니며 일반 건강·생활 참고용입니다.</p>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">© <span id="year">2026</span> Everyday Smart Living</p>
+      <p class="footer-copy" data-i18n="footerTagline">하루 칼로리·단식·수분, 한눈에 계산하세요.</p>
+    </div>
+  </footer>
+
+  <div id="print-summary" aria-hidden="true"></div>
+
+  <noscript>
+    <p style="text-align:center;padding:1rem;">Daily Calorie, Fasting &amp; Hydration Lab은 브라우저에서 계산하기 위해 JavaScript가 필요합니다. 입력한 값은 어디에도 전송되지 않습니다.</p>
+  </noscript>
+
+  <script src="app.js?v=20261220a"></script>
+</body>
+</html>

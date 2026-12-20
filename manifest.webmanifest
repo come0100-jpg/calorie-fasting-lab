@@ -1,0 +1,20 @@
+{
+  "name": "Daily Calorie, Fasting & Hydration Lab — 칼로리·간헐적 단식·물 섭취 계산기",
+  "short_name": "Calorie & Fasting Lab",
+  "description": "Mifflin-St Jeor 기반 BMR·TDEE·목표 칼로리·탄단지 계산, 16:8·5:2 간헐적 단식 시간표, 운동·기후를 반영한 물 섭취량과 루틴을 계산하는 무료 웹앱. 오프라인에서도 동작합니다.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "ko",
+  "dir": "ltr",
+  "theme_color": "#15803d",
+  "background_color": "#f4fbf6",
+  "categories": ["health", "fitness", "utilities"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
