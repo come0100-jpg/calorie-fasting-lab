@@ -3,12 +3,12 @@
  * the latest deploy; offline visitors still get the cached calculators).
  * External requests (Google Analytics, etc.) pass straight through and are never cached.
  */
-var CACHE_NAME = 'cfl-v1';
+var CACHE_NAME = 'cfl-v2';
 var APP_SHELL = [
   './',
   './index.html',
-  './style.css?v=20261220a',
-  './app.js?v=20261220a',
+  './style.css?v=20261220b',
+  './app.js?v=20261220b',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

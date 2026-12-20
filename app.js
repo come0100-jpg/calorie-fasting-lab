@@ -619,7 +619,7 @@
       { group: t('calGroupBmr') },
       { label: t('calRowProfile'), value: tpl('calRowProfileVal', { gender: genderText, age: age, height: height, weight: weight }) },
       { label: t('calRowFormula'), value: formulaStr + ' kcal' },
-      { label: t('calRowActivity'), value: '× ' + activity },
+      { label: tpl('calRowActivity', { a: activity }), value: '× ' + activity },
       { label: t('calRowTdee'), value: fmtInt(tdeeR) + ' kcal' },
       { label: t('calRowGoal'), value: signedInt(goal) + ' kcal' },
       { label: t('calRowTarget'), value: fmtInt(targetR) + ' kcal', total: true },
@@ -627,7 +627,7 @@
       { label: tpl('calRowCarb', { p: cPct }), value: Math.round(carbG) + ' g · ' + fmtInt(carbKcalRaw) + ' kcal' },
       { label: tpl('calRowProtein', { p: pPct }), value: Math.round(proteinG) + ' g · ' + fmtInt(proteinKcalRaw) + ' kcal' },
       { label: tpl('calRowFat', { p: fPct }), value: Math.round(fatG) + ' g · ' + fmtInt(fatKcalRaw) + ' kcal' },
-      { label: t('calWeeklyChange'), value: signKg(weekly) + ' (' + tpl('calRowWeekly', { kg: weeklyAbs }) + ')' }
+      { label: t('calWeeklyChange'), value: signKg(weekly) + (Math.abs(weekly) < 0.004 ? '' : ' (' + tpl('calWeeklySub', { kg: (Math.abs(weekly) * 30.44 / 7).toFixed(1) }) + ')') }
     ];
     $('cal-breakdown').innerHTML = breakdownHTML('', rows);
 
