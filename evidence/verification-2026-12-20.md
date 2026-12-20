@@ -4,8 +4,8 @@
 
 - 라이브: https://come0100-jpg.github.io/calorie-fasting-lab/ (HTTP 200, `main` /(root) GitHub Pages)
 - 저장소: https://github.com/come0100-jpg/calorie-fasting-lab (공개, 브라우저 `@come0100-jpg` 세션에서 빈 저장소 생성 → git push → Settings → Pages `main` /(root) 활성화; GitHub App 통합 토큰은 저장소·Pages 생성 API 403)
-- 커밋: `a7a43c0` 최초 배포 → `478905d` 활동계수 라벨·주당 변화 문구 수정 (`?v=20261220b`, `cfl-v2`) → `8a7571f` 모바일 390px 카드 넘침 수정·시간 입력 스타일 (`?v=20261220c`, `cfl-v3`) → `56440f7` 임시 390px 미리보기 페이지 제거 → 증빙 커밋
-- 정적 파일 200 확인: `/`, `index.html`, `style.css?v=20261220c`, `app.js?v=20261220c`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `robots.txt`, `sitemap.xml`(`application/xml`), `privacy.html`, `terms.html`, `contact.html`
+- 커밋: `a7a43c0` 최초 배포 → `478905d` 활동계수 라벨·주당 변화 문구 수정 (`?v=20261220b`, `cfl-v2`) → `8a7571f` 모바일 390px 카드 넘침 수정·시간 입력 스타일 (`?v=20261220c`, `cfl-v3`) → `56440f7` 임시 390px 미리보기 페이지 제거 → `416548e` 제휴 고지문 EN/KR 병기·증빙 추가 (`?v=20261220d`, `cfl-v4`, 최종)
+- 정적 파일 200 확인: `/`, `index.html`, `style.css?v=20261220d`, `app.js?v=20261220d`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `robots.txt`, `sitemap.xml`(`application/xml`), `privacy.html`, `terms.html`, `contact.html`
 - 임시 `_preview390.html`은 390px 검증 후 삭제하고 라이브 404 확인
 
 ## 계산 검산 (Python 독립 계산 ↔ 라이브 화면)
@@ -33,7 +33,7 @@ Mifflin-St Jeor: 남 `10×체중 + 6.25×키 − 5×나이 + 5`, 여 `… − 16
 - **EN/KR**: 토글 클릭 시 전체 문구·`<title>`·meta·옵션 라벨이 영어로 전환되고, `?lang=ko` URL 파라미터가 `localStorage`의 `en`보다 우선해 한국어로 열림을 확인. `?lang=en`도 동일 경로.
 - **다크 모드**: 토글 시 `data-theme="dark"` 적용·`evidence/dark-mode-ko-calories.png` 저장.
 - **모바일 390px**: 390×844 iframe 4개로 4탭 동시 검사 — 모든 탭 `scrollWidth 375 = clientWidth 375`, 페이지 가로 넘침 0건(수분 루틴 표만 `.table-scroll` 내부 스크롤). 검증 중 발견한 수분 탭 카드 넘침(568px)은 `.panel-grid { grid-template-columns: minmax(0,1fr) }`·`.panel-grid > * { min-width: 0 }`으로 수정(커밋 `8a7571f`). `evidence/mobile-390-tabs.png`.
-- **PWA**: `manifest.webmanifest` 200(`application/manifest+json`), Service Worker `active=activated`, scope `…/calorie-fasting-lab/`, Cache Storage `cfl-v3`에 index/style/app/manifest/icon-192/512/privacy/terms/contact 10개 파일 캐시 확인.
+- **PWA**: `manifest.webmanifest` 200(`application/manifest+json`), Service Worker `active=activated`, scope `…/calorie-fasting-lab/`, Cache Storage `cfl-v4`(최종, 검증 시 `cfl-v3`→`cfl-v4` 전환 확인)에 index/style/app/manifest/icon-192/512/privacy/terms/contact 10개 파일 캐시 확인.
 - **GA4 `G-DNGVSZ3SN9`**: `/g/collect` 요청 확인(첫 페이지뷰 GET+이벤트 POST, 최종 로드 리소스 실패 0건). `dataLayer` 푸시 확인 — `calories_calculate`(bmr 1669, tdee 2587, target 2287…), `example_preset_click`, `theme_switch`, `copy_summary`, `affiliate_click`(`item: digital-kitchen-scale`, `network: aliexpress`, `affiliate_tracking_id: utility-calorie-fasting`). `tab_switch`, `fasting_calculate`, `hydration_calculate`, `print_summary`, `lang_switch` 코드 경로 동일 `track()` 사용.
 - **복사/인쇄**: `결과 복사`·`리포트 복사` 토스트 "결과를 복사했어요." 확인. `리포트 인쇄` → `downloads/… .pdf` 4페이지 인쇄물 생성 확인(표지 없이 3개 계산 섹션+체크리스트만 출력, `evidence/print-report-sample.pdf`).
 - **제휴 링크**: 5종 모두 `curl -sI` 302 → 해당 `item/<ID>.html` + `aff_fsk=<code>`·`sk=<code>` 일치, 상품 페이지 HTTP 200. 라이브에서 주방 저울 카드 클릭 → `ko.aliexpress.com/item/1005012790390806.html?…aff_fsk=_c3liiXs1&sk=_c3liiXs1…` 새 탭 열림 확인.
