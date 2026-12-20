@@ -378,7 +378,7 @@
     gear5Name: ['식품 칼로리 계산 스마트 주방 저울 (앱 연동, 5kg/1g)', 'Smart food-calorie kitchen scale (app-connected, 5 kg / 1 g)'],
     gear5Desc: ['스마트폰 앱과 연결해 음식의 칼로리·탄수화물·단백질·지방을 계산해 주는 스테인리스 주방 저울입니다.', 'A stainless-steel kitchen scale that links to a phone app to estimate calories, carbs, protein and fat.'],
     gearCta: ['알리익스프레스에서 보기 ↗', 'View on AliExpress ↗'],
-    disclosure: ['Disclosure: As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you.', 'Disclosure: As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you.'],
+    disclosure: ['고지: 이 사이트는 알리익스프레스 제휴 프로그램에 참여하고 있으며, 자격 있는 구매가 발생하면 추가 비용 없이 수수료를 받습니다. Disclosure: As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you.', 'Disclosure: As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you. 고지: 이 사이트는 알리익스프레스 제휴 프로그램에 참여하고 있으며, 자격 있는 구매가 발생하면 추가 비용 없이 수수료를 받습니다.'],
 
     /* ---------- Footer ---------- */
     footerText1: ['Daily Calorie, Fasting & Hydration Lab — Everyday Smart Living이 만든 무료 계산기', 'Daily Calorie, Fasting & Hydration Lab — a free calculator by Everyday Smart Living'],
